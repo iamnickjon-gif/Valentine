@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffccd5;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            border: 2px solid var(--secondary);
+        }
+
+        /* This allows you to click and edit the text */
+        h1, p {
+            outline: none;
+            transition: 0.3s;
+        }
+        h1[contenteditable="true"]:hover { background: #fff5f7; }
+
+        h1 { color: var(--primary); font-size: 2rem; margin-bottom: 1rem; }
+        p { color: #555; margin-bottom: 2rem; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: var(--primary); color: white; }
+        #noBtn { background-color: #eee; color: #777; position: absolute; }
+
+        #success-page { display: none; }
+        .heart-icon { font-size: 50px; color: var(--primary); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <div class="heart-icon">💝</div>
+        <h1 contenteditable="true">Hey Sweetheart!</h1>
+        <p contenteditable="true">Will you be my Valentine this year?</p>
+        
+        <div class="btn-container">
+            <button class="btn" id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button class="btn" id="noBtn" onmouseover="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div class="card" id="success-page">
+        <div class="heart-icon">💖</div>
+        <h1 contenteditable="true">I Knew You'd Say Yes!</h1>
+        <p contenteditable="true">You just made my whole day. See you soon! ❤️</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" width="200">
+    </div>
+
+    <script>
+        // Make the "No" button run away
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Show the success message
+        function celebrate() {
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('success-page').style.display = 'block';
+            
+            // Basic confetti effect alert
+            console.log("Success! Time for a date.");
+        }
+    </script>
+</body>
+</html>
